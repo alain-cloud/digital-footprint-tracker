@@ -1,0 +1,26 @@
+name: Sources
+on:
+  schedule:
+    - cron: '22 7 * * 1'
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for url in https://api.github.com https://dev.to/api/articles?per_page=1 https://api.crossref.org/works?rows=1 https://alain-cloud.github.io/digital-footprint-tracker/; do
+            curl -fsSL --retry 2 --max-time 20 "$url" >/dev/null || echo "$url" >> failures
+          done
+          if test -f failures; then
+            export GH_REPO="$GITHUB_REPOSITORY"
+            id=$(gh issue list --search 'in:title "Sources indisponibles"' --json number --jq '.[0].number')
+            if test -z "$id"; then
+              gh issue create --title "Sources indisponibles" --body-file failures
+            else
+              gh issue comment "$id" --body-file failures
+            fi
+          fi

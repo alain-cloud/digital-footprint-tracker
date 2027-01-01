@@ -1,0 +1,60 @@
+---
+import {Search, Moon, ShieldCheck, Globe, UserRound, BadgeCheck, BookOpen, CodeXml, Library, ArrowRight, LockKeyhole, Network, Download, FileText} from '@lucide/astro'
+import '@fontsource-variable/manrope'
+import '../style.css'
+export function getStaticPaths(){return [undefined,'en'].map(lang=>({params:{lang}}))}
+const en=!!Astro.params.lang,t=(fr:string,eng:string)=>en?eng:fr
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/')
+const title="Digital Footprint Tracker"
+const desc=t("Retrouvez des profils publics, des projets et des publications à partir d’un nom ou d’un pseudo.","Discover public profiles, projects and publications from a name or username.")
+const modes=[Globe,UserRound,BadgeCheck]
+---
+<!doctype html>
+<html lang={en?'en':'fr'}>
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://api.github.com https://dev.to https://api.crossref.org; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
+<title>{title}</title><meta name="description" content={desc}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:type" content="website"/><meta property="og:url" content={Astro.url.href}/>
+<link rel="icon" href={base+'icon.svg'}/><link rel="manifest" href={base+'manifest.webmanifest'}/>
+</head>
+<body data-base={base}>
+<header><div class="wrap"><a class="brand" href="./"><img src={base+'icon.svg'} width="39" alt=""/>Digital Footprint Tracker</a>
+<nav><a href="#search">{t('Recherche','Search')}</a><a href="#sources">Sources</a><a href="#guide">Guide</a></nav>
+<a href={en?base:base+'en/'}>{en?'FR':'EN'}</a><button id="theme" aria-label={t('Changer de thème','Toggle theme')}><Moon size={19}/></button></div></header>
+<main data-pagefind-body>
+<section id="search">
+<svg class="sky" aria-hidden="true" viewBox="0 0 1400 540" preserveAspectRatio="xMidYMid slice">
+{[0,1].map(i=><g transform={i?'translate(1400 490) scale(-1 -1)':''}>
+<path d="M-20 65L92 138 201 81 292 160 374 136M-20 250L92 138 152 282 292 160M-5 365L152 282 244 391 350 334M92 138L-10 169M201 81L150 -10M152 282L78 441 -10 395M78 441L244 391"/>
+{[[92,138],[201,81],[292,160],[152,282],[244,391],[78,441]].map(([x,y],j)=><circle cx={x} cy={y} r={j%3?4:8}/>)}</g>)}
+</svg>
+<div class="tag"><Network size={16}/> {t('Exploration de sources ouvertes','Open source exploration')}</div>
+<h1>{t('Explorez votre','Explore your')} <em>{t('empreinte numérique','digital footprint')}</em></h1>
+<p>{desc}</p>
+<div class="box">
+<div id="modes">{[t('Profils publics','Public profiles'),t('Mon empreinte','My footprint'),t('Vérification','Verification')].map((s,i)=>{const Icon=modes[i];return <button aria-pressed={i===0}><Icon size={18}/>{s}</button>})}</div>
+<form><Search aria-hidden="true"/><input id="q" aria-label={t('Recherche','Search')} required maxlength="90" autocomplete="off" placeholder={t('Nom, pseudo ou URL GitHub…','Name, username or GitHub URL…')}/><button class="primary">{t('Rechercher','Search')}<ArrowRight size={19}/></button></form>
+<small id="hint"></small>
+</div>
+<small class="privacy"><LockKeyhole size={15}/>{t('Aucun historique de recherche enregistré par le site','No search history saved by this site')}</small>
+</section>
+<div class="wrap">
+<p role="status" id="status"></p>
+<section id="results" hidden data-pagefind-ignore>
+<h2>{t('Résultats','Results')}</h2><p id="coverage"></p>
+<div class="tools"><select id="filter" aria-label="Source"></select><label hidden id="years">{t('Jusqu’en','Through')} <output></output><input type="range"/></label>
+<button id="network"><Network/> {t('Graphe','Graph')}</button><button id="json"><Download/> JSON</button><button id="pdf"><FileText/> PDF</button></div>
+<div id="graph" hidden></div><div id="list"></div>
+<details><summary>{t('Comparer à une offre','Compare a job description')}</summary><textarea maxlength="30000" placeholder={t('Collez une offre ici. Analyse locale.','Paste a job description. Local analysis.')} aria-label={t('Offre','Job description')}></textarea><p id="comparison"></p></details>
+</section>
+<section id="sources"><h2>{t('Sources explorées','Search sources')}</h2>
+<div class="cards">{[[CodeXml,'GitHub',t('Profils et dépôts publics','Public profiles and repositories')],[BookOpen,'DEV Community',t('Articles techniques','Technical articles')],[Library,'Crossref',t('Publications scientifiques','Research publications')]].map(([Icon,name,detail]:any)=><article><span><Icon/></span><div><strong>{name}</strong><small>{detail}</small></div></article>)}</div></section>
+<section id="guide"><h2>Guide</h2>
+{[[t('Comment chercher ?','How to search'),t('Un nom interroge GitHub et Crossref. Utilisez @pseudo pour GitHub et DEV, ou une adresse de profil GitHub pour ses dépôts. Les services reçoivent la requête et votre adresse IP. Les résultats sont partiels, limités à la première page.','A name queries GitHub and Crossref. Use @username for GitHub and DEV or a GitHub profile URL for repositories. Services receive the query and your IP address. Partial results cover the first page only.')],[t('Comment vérifier une correspondance ?','How to verify a match'),t('Ouvrez chaque source et comparez les liens publiés par son auteur. Un même pseudo peut désigner deux personnes. Le graphe représente les sources, sans fusionner les identités. La chronologie exclut les éléments sans date.','Open each source and compare links shared by its author. A username can belong to different people. The graph groups sources without merging identities. The timeline excludes undated items.')],[t('Confidentialité et contact','Privacy and contact'),t('Ne saisissez ni coordonnées ni données sensibles. Pour votre audit, vérifiez les informations visibles sur chaque profil et modifiez leur visibilité sur le site d’origine. Seule l’interface est disponible hors ligne.','Do not enter contact details or sensitive information. Review your public profiles and change visibility on each original platform. Only the interface is available offline.')]].map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+</section>
+<footer><ShieldCheck size={18}/> Digital Footprint Tracker <a href="https://github.com/alain-cloud/digital-footprint-tracker">GitHub ↗</a></footer>
+</div></main>
+<script>import '../app'</script>
+</body></html>
