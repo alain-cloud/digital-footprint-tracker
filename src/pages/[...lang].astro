@@ -13,7 +13,7 @@ const modes=[Globe,UserRound,BadgeCheck]
 <html lang={en?'en':'fr'}>
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://api.github.com https://dev.to https://api.crossref.org; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://api.github.com https://dev.to https://api.crossref.org; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="referrer" content="no-referrer"/>
 <title>{title}</title><meta name="description" content={desc}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:type" content="website"/><meta property="og:url" content={Astro.url.href}/>
@@ -21,7 +21,7 @@ const modes=[Globe,UserRound,BadgeCheck]
 <script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:title,url:Astro.url.href,description:desc,applicationCategory:'UtilitiesApplication',operatingSystem:'Web'})}></script>
 </head>
 <body data-base={base}>
-<header><div class="wrap"><a class="brand" href="./"><img src={base+'icon.svg'} width="39" alt=""/>Digital Footprint Tracker</a>
+<header><div class="wrap"><a class="brand" href="./"><img src={base+'icon.svg'} width="39" height="39" alt=""/>Digital Footprint Tracker</a>
 <nav><a href="#search">{t('Recherche','Search')}</a><a href="#sources">Sources</a><a href="#guide">Guide</a></nav>
 <a href={en?base:base+'en/'}>{en?'FR':'EN'}</a><button id="theme" aria-label={t('Changer de thème','Toggle theme')}><Moon size={19}/></button></div></header>
 <main data-pagefind-body>
