@@ -35,6 +35,9 @@ const factors=[
 </div></section>
 <section id="inventory" class="panel" data-pagefind-ignore>
 <h2>{t("Mes comptes, même sans fuite","My accounts, even without breaches")}</h2>
+<a class="gmailLink" href="gmail/">{t("Analyser avec Gmail →","Analyze with Gmail →")}</a>
+<small>{t("Sans fichier · Lecture des en-têtes uniquement · Accès en test","No files · Headers only · Test access")}</small>
+<h3>{t("Autre option · Archives locales","Alternative · Local archives")}</h3>
 <p>{t("Indiquez votre adresse ci-dessous puis sélectionnez vos messages reçus. L’analyse démarre automatiquement, sans cliquer sur Rechercher. Vos fichiers restent sur votre appareil.","Enter your email below, then select received messages. Scanning starts automatically without clicking Search. Files stay on this device.")}</p>
 <label>{t("Adresse à retrouver dans mes messages","Email to find in my messages")} <input id="localAddress" type="email" required autocomplete="off" placeholder="moi@example.com"/></label>
 <label>{t("Courriels .eml ou archives .mbox","Email files (.eml) or archives (.mbox)")}<input type="file" multiple id="mailfiles" accept=".eml,.mbox"/></label>

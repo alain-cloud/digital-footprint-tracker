@@ -43,7 +43,7 @@ const modes=[Globe,UserRound,BadgeCheck]
 <details id="extras"><summary>{t("Élargir la recherche","Expand search")} · +{Object.keys(sources).length}</summary>
 <small>{t("Les services cochés recevront votre recherche si le format correspond. Nom sans @, pseudo avec @. Les URL restent limitées à GitHub.","Checked services receive your query when compatible. Use @ for handles. URLs only go to GitHub.")}</small>
 <div class="choices">{Object.entries(sources).map(([name,a])=><label><input type="checkbox" value={name}/>{name} <small>{a.kind==='both'?t('Nom ou @','Name or @'):a.kind==='name'?t('Nom','Name'):'@'}</small></label>)}</div></details>
-<div class="links"><a href="#email">{t("Analyser mon e-mail","Check my email")}</a><a href="#inventory">{t("Mes comptes","My accounts")}</a><a href="#audit">{t('Bilan personnel','Personal audit')}</a><a href="#documents">{t('CV et certificats','CV and credentials')}</a></div>
+<div class="links"><a href="#email">{t("Analyser mon e-mail","Check my email")}</a><a href="gmail/">Gmail</a><a href="#inventory">{t("Mes comptes","My accounts")}</a><a href="#audit">{t('Bilan personnel','Personal audit')}</a><a href="#documents">{t('CV et certificats','CV and credentials')}</a></div>
 </div>
 <small class="privacy"><LockKeyhole size={15}/>{t('Aucun historique de recherche enregistré par le site','No search history saved by this site')}</small>
 </section>

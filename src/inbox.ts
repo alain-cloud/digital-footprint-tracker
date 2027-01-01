@@ -58,7 +58,7 @@ const signals = [
   ],
   ["reset", /reset your password|password reset|réinitialis.*mot de passe/i],
 ] as const;
-export function inventory(address: string, sites: Site[]) {
+export function inventory(address: string | null, sites: Site[]) {
   const records = new Map<string, Finding>();
   const directory = new Map<string, Site | null>();
   for (const site of sites)
@@ -75,6 +75,7 @@ export function inventory(address: string, sites: Site[]) {
         ?.slice(key.length + 1)
         .trim() || "";
     if (
+      address !== null &&
       !["to", "delivered-to", "x-original-to", "cc"].some((k) =>
         read(k)
           .toLowerCase()

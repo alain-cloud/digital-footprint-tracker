@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/manrope'
+import '../../style.css'
+export function getStaticPaths(){return [undefined,'en'].map(lang=>({params:{lang}}))}
+const en=!!Astro.params.lang,t=(fr:string,eng:string)=>en?eng:fr
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/')
+const id=import.meta.env.PUBLIC_GOOGLE_CLIENT_ID||''
+---
+<!doctype html>
+<html lang={en?'en':'fr'}>
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://gmail.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="strict-origin"/>
+<meta name="robots" content="noindex"/>
+<title>Gmail · Digital Footprint Tracker</title>
+</head>
+<body data-base={base} data-client={id}>
+<header><div class="wrap"><a class="brand" href="../"><img src={base+'icon.svg'} width="39" height="39" alt=""/>Digital Footprint Tracker</a><a href={en?base+'gmail/':base+'en/gmail/'}>{en?'FR':'EN'}</a></div></header>
+<main class="wrap gmail">
+<a href="../#inventory">← {t('Mes comptes','My accounts')}</a>
+<h1>{t('Retrouver mes comptes','Find my accounts')}</h1>
+<p>{t("Choisissez votre compte Google et autorisez la lecture des métadonnées Gmail. L’analyse démarre ensuite automatiquement dans cet onglet.","Choose your Google account and allow access to Gmail metadata. Analysis starts automatically in this tab.")}</p>
+<section class="panel">
+<h2>{t("Analyse Gmail","Gmail scan")}</h2>
+<p>{t("Seuls l’expéditeur, la date et l’objet sont demandés pour les messages reçus. Les corps de messages et les pièces jointes restent inaccessibles. Aucun courrier ne sera envoyé, modifié ou supprimé.","Only the sender, date and subject are requested for received messages. Message bodies and attachments are inaccessible. No mail will be sent, changed or deleted.")}</p>
+<button id="connect" disabled>{t("Connecter Gmail","Connect Gmail")}</button>
+<button id="cancel" hidden>{t("Arrêter","Stop")}</button>
+<button id="wipe">{t("Effacer et déconnecter","Clear and disconnect")}</button>
+<p id="state" role="status">{id?t("Chargement de Google…","Loading Google…"):t("Activation en attente du client OAuth Google. Aucun accès à votre boîte.","Awaiting Google OAuth client setup. No mailbox access.")}</p>
+<small>{t("Mode test réservé aux comptes autorisés. Gardez cette page ouverte. Le traitement des grandes boîtes peut être long.","Test access for approved accounts only. Keep this page open. Large mailboxes can take time.")}</small>
+<div id="foundAccounts"></div></section>
+<h2>{t("Confidentialité et limites","Privacy and limits")}</h2>
+<p>{t("Les en-têtes sont traités dans ce navigateur pour détecter les inscriptions, abonnements et alertes de sécurité. Ni les résultats ni le jeton ne sont enregistrés par le site. Ils sont effacés en quittant la page. Pour révoquer l’autorisation Google, consultez vos connexions.","Headers are processed in this browser to detect signups, subscriptions and security alerts. The site stores neither results nor the token. Leaving clears this session. To revoke access, visit Google connections.")}</p>
+<a href="https://myaccount.google.com/connections" rel="noreferrer" target="_blank">{t("Gérer mes connexions Google","Manage Google connections")} ↗</a>
+<p>{t("Les indices en français et anglais ne prouvent pas qu’un compte existe encore. Les messages supprimés, les spams et les objets non reconnus peuvent manquer. Vérifiez chaque service avant toute fermeture.","French and English clues cannot prove a current account exists. Deleted messages, spam and unrecognized subjects may be missed. Verify each service before closing any account.")}</p>
+<a href="https://github.com/jdm-contrib/jdm" target="_blank" rel="noreferrer">JustDeleteMe ↗</a>
+</main><script src="../../gmail.ts"></script>
+</body></html>
