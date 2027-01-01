@@ -16,7 +16,7 @@ const q = $<HTMLInputElement>("#q"),
   results = $("#results"),
   list = $("#list"),
   graph = $("#graph"),
-  filter = $<HTMLSelectElement>("select"),
+  filter = $<HTMLSelectElement>("#filter"),
   slider = $<HTMLInputElement>("[type=range]"),
   offer = $<HTMLTextAreaElement>("textarea");
 const schema = z.object({
@@ -72,7 +72,10 @@ function choose(i: number) {
   q.value = "";
   modes.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
   q.placeholder = [
-    t("Nom, @pseudo ou URL GitHub…", "Name, @username or GitHub URL…"),
+    t(
+      "Nom, @pseudo, mon e-mail ou URL GitHub…",
+      "Name, @username, my email or GitHub URL…",
+    ),
     t("Votre @pseudo…", "Your @username…"),
     "https://github.com/…",
   ][i]!;
@@ -130,6 +133,15 @@ const work = z.object({
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   reset();
+  if (/^[^@\s]+@[^@\s]+$/.test(q.value.trim())) {
+    const address = $<HTMLInputElement>("#address");
+    address.value = q.value.trim();
+    q.value = "";
+    address.dispatchEvent(new Event("input"));
+    $("#email").scrollIntoView();
+    address.focus({ preventScroll: true });
+    return;
+  }
   const request = generation,
     query = parse(q.value, mode);
   if (

@@ -44,3 +44,11 @@ Le test facultatif des API utilise LIVE=http://127.0.0.1:4327/digital-footprint-
 - [PDF.js](https://mozilla.github.io/pdf.js/)
 - [Fuse.js](https://www.fusejs.io/)
 - [Summarizer](https://developer.chrome.com/docs/ai/summarizer-api)
+
+## Bilan e-mail
+
+La barre principale redirige une adresse vers le bilan privé. Le site ne lui envoie pas de code. Pour vérifier localement la capacité d’envoi, envoyer à soi-même un message de test avec l’objet aléatoire présenté puis charger le fichier reçu sous 15 minutes. Le site lit les en-têtes dans les 64 premiers Kio des fichiers EML de 5 Mo maximum. Google Public DNS reçoit uniquement le nom DNS de la clé (sélecteur et domaine) et l’adresse IP du navigateur. Les messages ne sont pas enregistrés.
+
+Le contrôle Web Crypto porte sur les en-têtes DKIM From, To et Subject signés en RSA-SHA256 par le domaine exact. Pas de validation du corps, de certification d’identité ou de preuve d’accès en réception. Le résultat local ne doit jamais servir à autoriser un accès. Un message interne non signé, une signature déléguée ou un objet réencodé peuvent empêcher le contrôle.
+
+L’autoévaluation facultative reste explicitement non vérifiée. Le score additionne les réponses positives (30, 25, 20, 15, 10). Les inconnues alimentent seulement la borne haute. Les domaines saisis sont comparés localement au [catalogue public de Have I Been Pwned](https://haveibeenpwned.com/API/v3) en écartant les incidents non vérifiés ou fabriqués. Les correspondances ne prouvent pas l’exposition d’une adresse. Le bouton d’impression permet de conserver le rapport sur son appareil.

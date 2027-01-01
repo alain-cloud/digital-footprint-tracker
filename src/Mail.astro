@@ -1,0 +1,62 @@
+---
+import {MailCheck} from '@lucide/astro'
+const {en}=Astro.props
+const t=(f:string,e:string)=>en?e:f
+const factors=[
+[t('Une fuite concernant cette adresse reste-t-elle à traiter ?','Any unresolved breach involving this address?'),t('Sécurisez les comptes touchés, changez les secrets exposés et fermez les sessions inconnues.','Secure affected accounts, change exposed credentials and close unknown sessions.')],
+[t('Réutilisez-vous le mot de passe de cette boîte ?','Do you reuse this mailbox password?'),t('Créez un mot de passe unique dans votre gestionnaire.','Create a unique password in your password manager.')],
+[t('La double authentification est-elle désactivée ?','Is two-factor authentication disabled?'),t('Activez la double authentification et conservez les codes de secours hors ligne.','Enable two-factor authentication and store recovery codes offline.')],
+[t('Cette adresse personnelle est-elle publiée en clair ?','Is this personal address posted publicly?'),t('Retirez-la des profils publics et utilisez un alias de contact.','Remove it from public profiles and use a contact alias.')],
+[t('Un service utilisé figure-t-il dans le catalogue des incidents ?','Does a service you use appear in the incident catalog?'),t('Vérifiez les dates et les comptes concernés auprès de chaque service.','Check incident dates and affected accounts with each service.')]
+]
+---
+<section id="email" class="panel" data-pagefind-ignore>
+<h2><MailCheck/> {t('Mon exposition par e-mail','My email exposure')}</h2>
+<p>{t('Vérifiez votre capacité à envoyer depuis votre adresse avec un message test signé par votre messagerie. Aucun code automatique ne sera envoyé.','Verify your ability to send from your address using a test message signed by your mail provider. No automatic code will be sent.')}</p>
+<div class="line"><label>{t('Mon adresse','My email')} <input type="email" id="address" required maxlength="254" autocomplete="off" placeholder="moi@example.com"/></label>
+<button class="primary" id="begin">{t('Préparer la vérification','Start verification')}</button><button id="forget">{t('Tout effacer ici','Clear email audit')}</button></div>
+<div id="challenge" hidden>
+<ol>
+<li>{t('Depuis cette adresse, écrivez à vous-même avec cet objet exact dans les 15 minutes.','Send yourself a message from this address with this exact subject within 15 minutes.')} <code id="subject"></code> <a id="compose">{t('Ouvrir ma messagerie ↗','Open my email app ↗')}</a></li>
+<li>{t('Téléchargez le message reçu au format .eml. Dans Gmail sur ordinateur, ouvrez le menu ⋮ du message puis « Télécharger le message ».','Download the received message as .eml. In desktop Gmail, use the message menu ⋮ then Download message.')}</li>
+<li><label>{t('Importer seulement ce message test','Import only this test message')} <input id="proof" type="file" accept=".eml,message/rfc822"/></label></li>
+</ol>
+<small>{t('Lecture locale des en-têtes. Google DNS reçoit le domaine et le sélecteur DKIM pour fournir la clé publique. Le site ne transmet ni adresse complète ni message. Signature RSA-SHA256 du même domaine requise sur From, To et Subject. Certains fournisseurs ne signent pas les messages internes.','Headers are read locally. Google DNS receives the domain and DKIM selector to return the public key. The site sends neither your full address nor your message. Requires same-domain RSA-SHA256 signatures covering From, To and Subject. Some providers do not sign internal mail.')}</small>
+</div>
+<p role="status" id="mailstatus"></p>
+<button id="manual">{t('Continuer en autoévaluation sans vérification','Continue with unverified self-assessment')}</button>
+<div id="report" hidden>
+<div class="scoreline"><div><strong id="score"></strong><small>{t('Indice d’exposition sur 100','Exposure index out of 100')}</small></div><div id="basis"></div></div>
+<p>{t('Plus le score est élevé, plus les facteurs signalés sont nombreux ou importants. Les inconnues donnent une fourchette. Barème indicatif propre à ce site, sans probabilité de piratage. La signature ne modifie pas le score.','Higher scores mean more or heavier reported factors. Unknowns produce a range. This site’s heuristic is not a probability of compromise. Signature status does not affect the score.')}</p>
+<h3>{t('Services que j’utilise','Services I use')}</h3>
+<label>{t('Domaines séparés par des virgules, sans adresse e-mail','Comma-separated domains, no email addresses')} <input id="domains" placeholder="adobe.com, dropbox.com" maxlength="1500" autocomplete="off"/></label>
+<button id="catalog">{t('Comparer au catalogue public','Compare with public catalog')}</button>
+<small>{t('Télécharge le catalogue de Have I Been Pwned. Comparaison exacte des domaines sur cet appareil. Un incident sur un site ne prouve pas que votre adresse a fuité.','Downloads the Have I Been Pwned catalog. Exact domain matching on this device. A site breach does not prove your address was exposed.')}</small>
+<a href="https://haveibeenpwned.com/" rel="noreferrer" target="_blank">{t('Vérifier moi-même mon adresse sur Have I Been Pwned ↗','Check my address at Have I Been Pwned ↗')}</a>
+<div id="incidents" aria-live="polite"></div>
+<h3>{t('Mes facteurs d’exposition','My exposure factors')}</h3>
+{factors.map(([question,action],i)=><label class="factor" data-action={action}><span>{question} <b>+{[30,25,20,15,10][i]}</b></span><select><option value="?">{t('Inconnu','Unknown')}</option><option value="yes">{t('Oui','Yes')}</option><option value="no">{t('Non','No')}</option></select></label>)}
+<h3>{t('Plan personnalisé par priorité','Personalized priorities')}</h3>
+<ol id="priorities"></ol>
+<button id="printmail">{t('Imprimer ou enregistrer en PDF','Print or save PDF')}</button>
+</div></section>
+<script src="./email.ts"></script>
+<style>
+.line,.scoreline,.factor{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line label,.factor span{flex:1;min-width:170px}
+#email input{width:100%;margin-top:5px}
+#email .primary{background:#006954;color:white}
+#email a,#email b{color:var(--green);text-decoration:underline}
+#email b{text-decoration:none;white-space:nowrap}
+#email li{padding:7px 0}
+#email .factor{display:flex;padding:12px 0;margin:0;border-bottom:1px solid var(--line)}
+.scoreline{border-radius:16px;background:var(--wash);padding:20px;gap:28px}
+#score{font-size:38px;letter-spacing:-1px;color:var(--green)}
+#mailstatus,#incidents{white-space:pre-line}
+#email code{display:block;font-size:16px;user-select:all;color:var(--green)}
+#email [hidden]{display:none}
+@media print{
+:global(body.printmail header),:global(body.printmail main>section),:global(body.printmail main>.wrap>*:not(#email)),#email button,#email .line,#challenge,#email input{display:none!important}
+#email{border:0;margin:0;padding:0}
+}
+</style>

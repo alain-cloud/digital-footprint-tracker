@@ -20,3 +20,16 @@ test("public search", async ({ page }) => {
   await page.reload();
   await expect(page.locator("#q")).toBeVisible();
 });
+test("live public catalog without address lookup", async ({ page }) => {
+  await page.goto(process.env.LIVE!);
+  await page.fill("#q", "local@example.org");
+  await page.click("form .primary");
+  await expect(page.locator("#address")).toHaveValue("local@example.org");
+  await page.click("#manual");
+  await page.fill("#domains", "adobe.com");
+  await page.click("#catalog");
+  await expect(page.locator("#incidents")).toContainText("adobe.com", {
+    timeout: 18000,
+  });
+  await page.click("#forget");
+});

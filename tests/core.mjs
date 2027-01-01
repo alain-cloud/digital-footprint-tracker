@@ -20,3 +20,9 @@ test("references", () =>
     { w: "java", refs: [] },
     { w: "python", refs: [2] },
   ]));
+import { estimate } from "../src/mail.ts";
+test("unknowns do not imply safety", () => {
+  assert.deepEqual(estimate([]), [0, 100]);
+  assert.deepEqual(estimate(["yes", "no", "?", "no", "no"]), [30, 50]);
+  assert.deepEqual(estimate(Array(5).fill("yes")), [100, 100]);
+});
