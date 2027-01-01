@@ -43,7 +43,7 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: digest
-      - uses: actions/attest-build-provenance@v3
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: SHA256SUMS
       - id: deploy
