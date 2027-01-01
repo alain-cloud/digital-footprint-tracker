@@ -19,7 +19,8 @@ const factors=[
 <div id="report" hidden>
 <div class="scoreline"><div><strong id="score"></strong><small>{t('Indice d’exposition sur 100','Exposure index out of 100')}</small></div><div id="basis"></div></div>
 <p>{t('Plus le score est élevé, plus les facteurs signalés sont nombreux ou importants. Les inconnues donnent une fourchette. Barème indicatif propre à ce site, sans probabilité de piratage.','Higher scores mean more or heavier reported factors. Unknowns produce a range. This site’s heuristic is not a probability of compromise.')}</p>
-<h3>{t('Services à comparer','Services to compare')}</h3>
+<div id="leaks"></div>
+<h3>{t('Comparaison distincte par domaine','Separate domain comparison')}</h3>
 <label>{t('Domaines séparés par des virgules, sans adresse e-mail','Comma-separated domains, no email addresses')} <input id="domains" placeholder="adobe.com, dropbox.com" maxlength="1500" autocomplete="off"/></label>
 <button id="catalog">{t('Comparer au catalogue public','Compare with public catalog')}</button>
 <small>{t('Télécharge le catalogue de Have I Been Pwned. Comparaison exacte des domaines sur cet appareil. Un incident sur un site ne prouve pas que votre adresse a fuité.','Downloads the Have I Been Pwned catalog. Exact domain matching on this device. A site breach does not prove your address was exposed.')}</small>

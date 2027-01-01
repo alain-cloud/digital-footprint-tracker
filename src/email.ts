@@ -1,3 +1,4 @@
+import { showBreaches } from "./breaches";
 import { estimate, weights } from "./mail";
 import { z } from "zod";
 const el = (id: string) => document.getElementById(id) as HTMLInputElement;
@@ -17,7 +18,14 @@ function reset() {
   scan++;
   el("report").hidden = true;
   domains.value = "";
-  for (const id of ["score", "basis", "priorities", "mailstatus", "incidents"])
+  for (const id of [
+    "leaks",
+    "score",
+    "basis",
+    "priorities",
+    "mailstatus",
+    "incidents",
+  ])
     el(id).replaceChildren();
   factors.forEach((x) => (x.value = "?"));
 }
@@ -67,9 +75,17 @@ async function checkAddress(address: string, token: number) {
     const data = await response.json();
     if (token !== revision) return;
     const none = data.Error === "Not found";
-    const count = none
-      ? 0
-      : new Set(z.array(z.array(z.string())).parse(data.breaches).flat()).size;
+    const ids = none
+      ? []
+      : [
+          ...new Set(
+            z
+              .array(z.array(z.string().trim().min(1)))
+              .parse(data.breaches)
+              .flat(),
+          ),
+        ];
+    const count = ids.length;
     if (!none && !count) throw Error();
     status.textContent =
       "XposedOrNot · " +
@@ -84,6 +100,7 @@ async function checkAddress(address: string, token: number) {
           ));
     factors[0].value = count ? "yes" : "no";
     update();
+    if (count) void showBreaches(ids, () => revision === token);
   } catch (err) {
     if (token !== revision) return;
     status.textContent =

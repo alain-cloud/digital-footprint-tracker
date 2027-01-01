@@ -431,3 +431,35 @@ progress {
 #list article {
   justify-content: start;
 }
+#leaks .leak {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 15px 0;
+  break-inside: avoid;
+}
+.leak h4 {
+  font-size: 21px;
+  margin: 0;
+}
+.leak div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0;
+}
+.leak span {
+  background: var(--wash);
+  color: var(--green);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+.leak ol {
+  padding-left: 22px;
+  margin: 5px 0;
+}
+.leak a {
+  font-size: 13px;
+}

@@ -47,6 +47,6 @@ Le test facultatif des API utilise LIVE=http://127.0.0.1:4327/digital-footprint-
 
 ## Bilan e-mail
 
-La validation d’une adresse personnelle par Entrée ou Rechercher envoie l’adresse complète au [service gratuit XposedOrNot](https://xposedornot.com/api_doc) depuis le navigateur. Aucune requête pendant la frappe. Le fournisseur reçoit l’adresse dans le chemin de la requête et peut la journaliser. Aucune preuve de propriété. La recherche retourne un nombre de fuites, sans exposer de détails sur les comptes. Une indisponibilité reste un état inconnu.
+La validation d’une adresse personnelle par Entrée ou Rechercher envoie l’adresse complète au [service gratuit XposedOrNot](https://xposedornot.com/api_doc) depuis le navigateur. Aucune requête pendant la frappe. Le fournisseur reçoit l’adresse dans le chemin de la requête et peut la journaliser. Aucune preuve de propriété. Le navigateur rapproche les identifiants retournés du catalogue public XposedOrNot, téléchargé sans adresse. Les fiches affichent les catégories déclarées pour l’incident et des recommandations locales. Elles ne contiennent aucune valeur divulguée. Les incidents du domaine sont présentés séparément. Une indisponibilité reste un état inconnu.
 
 La comparaison au [catalogue public Have I Been Pwned](https://haveibeenpwned.com/API/v3) démarre également sur le domaine de messagerie, localement. Un incident sur un domaine ne prouve pas une fuite personnelle. Les facteurs positifs valent 30, 25, 20, 15 et 10 points. Les inconnues alimentent la borne haute. Les résultats restent indicatifs.

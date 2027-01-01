@@ -37,3 +37,20 @@ test("live automatic email search", async ({ page }) => {
   });
   await page.click("#forget");
 });
+test("public incident catalog with synthetic address result", async ({
+  page,
+}) => {
+  await page.route("https://api.xposedornot.com/v1/check-email/**", (r) =>
+    r.fulfill({ json: { breaches: [["CCIJP"]] } }),
+  );
+  await page.goto(process.env.LIVE!);
+  await page.fill("#address", "local@example.org");
+  await page.click("#begin");
+  await expect(page.locator(".leak")).toContainText("ccijp.fr", {
+    timeout: 18000,
+  });
+  await expect(page.locator(".leak")).toContainText("2026");
+  await expect(page.locator(".leak span").first()).toBeVisible();
+  await page.click("#forget");
+  await expect(page.locator(".leak")).toHaveCount(0);
+});
