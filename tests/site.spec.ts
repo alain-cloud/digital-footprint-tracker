@@ -35,6 +35,12 @@ test("results", async ({ page }) => {
   await page.locator("#results summary").click();
   await page.fill("textarea", "Python Java");
   await expect(page.locator("#comparison")).toContainText("python → 1");
-  for (const id of ["pdf", "json"])
+  for (const id of ["pdf", "json", "csv"])
     await Promise.all([page.waitForEvent("download"), page.click("#" + id)]);
 });
+test('guide',async({page})=>{
+ await page.goto('./')
+ await page.fill('#help','homonymes')
+ await page.fill('#help','profil')
+ await expect(page.locator('#found')).toContainText(/profil/i)
+})

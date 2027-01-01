@@ -354,3 +354,9 @@ textarea {
     flex-wrap: wrap;
   }
 }
+#help {
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 8px;
+  max-width: 100%;
+}

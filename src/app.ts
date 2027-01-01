@@ -365,3 +365,42 @@ $("#pdf").onclick = async () => {
     "pdf",
   );
 };
+$("#csv").onclick = () => {
+  const rows = visible.map((x) =>
+    [x.source, x.title, x.year || "", x.url, x.checked, x.confidence]
+      .map((cell) => {
+        const value = String(cell).replaceAll('"', '""');
+        return '"' + (/^\s*[=+@-]/.test(value) ? "'" : "") + value + '"';
+      })
+      .join(","),
+  );
+  save(
+    new Blob(
+      [
+        "\ufeffsource,title,year,url,checked,confidence\r\n" +
+          rows.join("\r\n"),
+      ],
+      { type: "text/csv;charset=utf-8" },
+    ),
+    "csv",
+  );
+};
+const help = $<HTMLInputElement>("#help");
+help.oninput = async () => {
+  const term = help.value.trim(),
+    out = $("#found");
+  out.textContent = "";
+  if (!term) return;
+  try {
+    const path = base + "pagefind/pagefind.js";
+    const index = await import(/* @vite-ignore */ path);
+    const result = await index.search(term);
+    const data = await result.results[0]?.data();
+    if (term === help.value.trim())
+      out.textContent = data
+        ? data.excerpt.replace(/<[^>]*>/g, "")
+        : t("Aucun passage trouvé", "No match");
+  } catch {
+    out.textContent = t("Index indisponible", "Index unavailable");
+  }
+};
