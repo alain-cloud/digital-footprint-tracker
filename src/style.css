@@ -144,7 +144,7 @@ textarea {
     black
   );
 }
-circle {
+.sky circle {
   fill: #4bbc99;
   fill-opacity: 0.6;
   stroke-width: 11;
