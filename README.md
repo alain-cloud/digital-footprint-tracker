@@ -32,3 +32,15 @@ shasum -a 256 -c SHA256SUMS
 ```
 
 Surveillance hebdomadaire des points d’accès publics. Aucun rapport individuel dans les issues. Pour signaler un problème, utiliser une requête fictive et masquer les données personnelles.
+
+## Recherche étendue
+
+Le panneau « Élargir la recherche » ajoute 17 connecteurs facultatifs aux 3 services de départ. Le total de 20 compte séparément les communautés Stack Exchange et les langues de Wikipédia. Consultez src/sources.ts pour les formats acceptés. Chaque service coché compatible reçoit la requête. Les liens externes nécessitent un clic. Les quotas, homonymes, index incomplets et changements de plateforme limitent les résultats. Le tri Fuse.js mesure une ressemblance de texte. Une référence retenue reste une sélection humaine, sans validation automatique de l’identité.
+
+Le plan personnel mémorise uniquement cinq cases dans le navigateur. Les alertes par courriel relèvent des fournisseurs externes. Le justificatif et sa date sont contrôlés localement, la confirmation appartient à l’émetteur. PDF.js lit 10 pages maximum sans OCR. Les documents ne sont pas inclus dans les exports. La synthèse expérimentale utilise Summarizer quand le navigateur et la langue le permettent, sinon elle affiche les effectifs. Un modèle peut nécessiter un téléchargement. Vérifiez le résumé avec les sources.
+
+Le test facultatif des API utilise LIVE=http://127.0.0.1:4327/digital-footprint-tracker/ npm run e2e après compilation. Le contrôle hebdomadaire utilise des requêtes génériques.
+
+- [PDF.js](https://mozilla.github.io/pdf.js/)
+- [Fuse.js](https://www.fusejs.io/)
+- [Summarizer](https://developer.chrome.com/docs/ai/summarizer-api)

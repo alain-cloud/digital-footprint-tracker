@@ -3,6 +3,9 @@ test.skip(!process.env.LIVE, "manual smoke");
 test("public search", async ({ page }) => {
   page.on("pageerror", (e) => console.log(e.message));
   await page.goto(process.env.LIVE!);
+  await page.locator("#extras summary").click();
+  for (const box of await page.locator("#extras input").all())
+    await box.check();
   for (const query of ["@octocat", "Smith"]) {
     await page.fill("#q", query);
     await page.click(".primary");
