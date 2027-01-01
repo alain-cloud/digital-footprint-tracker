@@ -1,3 +1,4 @@
+import { clearAccounts, forgetAccounts } from "./accounts";
 import { showBreaches } from "./breaches";
 import { estimate, weights } from "./mail";
 import { z } from "zod";
@@ -29,12 +30,17 @@ function reset() {
     el(id).replaceChildren();
   factors.forEach((x) => (x.value = "?"));
 }
-email.oninput = reset;
+email.oninput = () => {
+  reset();
+  clearAccounts();
+  el("localAddress").value = "";
+};
 email.onkeydown = (e) => {
   if (e.key === "Enter") el("begin").click();
 };
 el("forget").onclick = () => {
   reset();
+  forgetAccounts();
   email.value = "";
   email.focus();
 };
@@ -46,6 +52,7 @@ el("begin").onclick = () => {
     return;
   }
   const address = email.value.trim();
+  el("localAddress").value = address;
   const token = revision;
   el("report").hidden = false;
   update();
@@ -230,5 +237,6 @@ el("printmail").onclick = () => {
 };
 window.addEventListener("pagehide", () => {
   reset();
+  forgetAccounts();
   email.value = "";
 });

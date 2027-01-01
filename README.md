@@ -50,3 +50,11 @@ Le test facultatif des API utilise LIVE=http://127.0.0.1:4327/digital-footprint-
 La validation d’une adresse personnelle par Entrée ou Rechercher envoie l’adresse complète au [service gratuit XposedOrNot](https://xposedornot.com/api_doc) depuis le navigateur. Aucune requête pendant la frappe. Le fournisseur reçoit l’adresse dans le chemin de la requête et peut la journaliser. Aucune preuve de propriété. Le navigateur rapproche les identifiants retournés du catalogue public XposedOrNot, téléchargé sans adresse. Les fiches affichent les catégories déclarées pour l’incident et des recommandations locales. Elles ne contiennent aucune valeur divulguée. Les incidents du domaine sont présentés séparément. Une indisponibilité reste un état inconnu.
 
 La comparaison au [catalogue public Have I Been Pwned](https://haveibeenpwned.com/API/v3) démarre également sur le domaine de messagerie, localement. Un incident sur un domaine ne prouve pas une fuite personnelle. Les facteurs positifs valent 30, 25, 20, 15 et 10 points. Les inconnues alimentent la borne haute. Les résultats restent indicatifs.
+
+## Mes comptes
+
+Depuis #inventory, saisir une adresse et choisir les messages reçus (.eml) ou un export .mbox décompressé. Aucun accès au compte mail ni envoi de messages. Le module fonctionne indépendamment du contrôle de fuites. Le traitement dans un Web Worker sélectionne les en-têtes correspondant à l’adresse et classe les objets anglais ou français. Les corps de messages et pièces jointes ne servent pas à la détection. La liste s’efface en quittant la page ou sur demande.
+
+Les résultats sont des indices. Un message transféré, un expéditeur falsifié, un ancien compte ou une réinitialisation demandée par erreur peuvent produire un faux positif. Les alias, messages supprimés, sujets non reconnus et formats non pris en charge peuvent manquer.
+
+Le répertoire local public/removal.json contient les noms, domaines, difficultés et liens HTTPS du [répertoire JustDeleteMe](https://github.com/jdm-contrib/jdm), sous [licence MIT](public/JustDeleteMe-LICENSE.txt). Un lien peut mener à une page d’aide ou nécessiter une connexion. Pour un expéditeur sans fiche, le lien ouvre la recherche générale. Les liens ne sont jamais extraits des messages. Aucune suppression automatique.

@@ -15,6 +15,7 @@ const factors=[
 <p>{t("Pour votre propre adresse uniquement. En lançant la recherche, vous transmettez l’adresse complète à XposedOrNot pour rechercher les fuites connues. Aucune vérification par courriel.","For your own address only. Searching sends your full address to XposedOrNot to look for known breaches. No email verification.")} <a href="https://xposedornot.com/privacy" target="_blank" rel="noreferrer">{t("Confidentialité","Privacy")} ↗</a></p>
 <div class="line"><label>{t('Mon adresse','My email')} <input type="email" id="address" required maxlength="254" autocomplete="off" placeholder="moi@example.com"/></label>
 <button class="primary" id="begin">{t('Rechercher','Search')}</button><button id="forget">{t('Tout effacer ici','Clear email audit')}</button></div>
+
 <p role="status" id="mailstatus"></p>
 <div id="report" hidden>
 <div class="scoreline"><div><strong id="score"></strong><small>{t('Indice d’exposition sur 100','Exposure index out of 100')}</small></div><div id="basis"></div></div>
@@ -32,6 +33,19 @@ const factors=[
 <ol id="priorities"></ol>
 <button id="printmail">{t('Imprimer ou enregistrer en PDF','Print or save PDF')}</button>
 </div></section>
+<section id="inventory" class="panel" data-pagefind-ignore>
+<h2>{t("Mes comptes, même sans fuite","My accounts, even without breaches")}</h2>
+<p>{t("Indiquez votre adresse ci-dessous puis sélectionnez vos messages reçus. L’analyse démarre automatiquement, sans cliquer sur Rechercher. Vos fichiers restent sur votre appareil.","Enter your email below, then select received messages. Scanning starts automatically without clicking Search. Files stay on this device.")}</p>
+<label>{t("Adresse à retrouver dans mes messages","Email to find in my messages")} <input id="localAddress" type="email" required autocomplete="off" placeholder="moi@example.com"/></label>
+<label>{t("Courriels .eml ou archives .mbox","Email files (.eml) or archives (.mbox)")}<input type="file" multiple id="mailfiles" accept=".eml,.mbox"/></label>
+<small>{t("Gmail : exportez uniquement Mail depuis","Gmail: export only Mail from")} <a href="https://takeout.google.com/" target="_blank" rel="noreferrer">Google Takeout</a> {t("et décompressez l’archive avant de choisir le fichier MBOX.","and unzip the archive before selecting the MBOX file.")}</small>
+<p>{t("Les objets en français et anglais donnent des indices. Un message peut être falsifié ou concerner un ancien compte. Vérifiez le site avant de vous connecter. Sauvegardez vos données et vérifiez vos abonnements avant toute fermeture.","French and English subject lines provide clues. Mail can be spoofed or refer to an old account. Verify the site before signing in. Back up your data and review subscriptions before closing an account.")}</p>
+<button id="clearAccounts">{t("Effacer les résultats locaux","Clear local results")}</button>
+<p role="status" id="accountStatus"></p><div id="accounts"></div>
+<details><summary>{t("Chercher un site dans le répertoire","Search the directory")}</summary>
+<label>{t("Nom du service ou domaine","Service name or domain")}<input id="lookup" autocomplete="off" placeholder="Spotify"/></label><div id="manualSites"></div></details>
+<small>{t("Liens de gestion et d’aide fournis par","Account management and help links from")} <a href="https://github.com/jdm-contrib/jdm" target="_blank" rel="noreferrer">JustDeleteMe</a> · {t("Aucune suppression automatique.","No automatic deletions.")}</small>
+</section>
 <script src="./email.ts"></script>
 <style>
 .line,.scoreline,.factor{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -48,7 +62,7 @@ const factors=[
 #email code{display:block;font-size:16px;user-select:all;color:var(--green)}
 #email [hidden]{display:none}
 @media print{
-:global(body.printmail header),:global(body.printmail main>section),:global(body.printmail main>.wrap>*:not(#email)),#email button,#email .line,#challenge,#email input{display:none!important}
+:global(body.printmail header),:global(body.printmail main>section),:global(body.printmail main>.wrap>*:not(#email)),#email button,#email .line,#inventory,#challenge,#email input{display:none!important}
 #email{border:0;margin:0;padding:0}
 }
 </style>

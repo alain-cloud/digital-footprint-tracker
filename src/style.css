@@ -463,3 +463,36 @@ progress {
 .leak a {
   font-size: 13px;
 }
+#inventory {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  padding: 15px 0;
+}
+.account div {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.account a {
+  font-size: 14px;
+}
+#inventory summary {
+  padding: 10px 0;
+}
+#inventory input {
+  max-width: 100%;
+  width: 100%;
+  margin-top: 5px;
+}
+#inventory a {
+  color: var(--green);
+  text-decoration: underline;
+}
