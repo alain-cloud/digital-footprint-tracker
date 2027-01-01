@@ -3,7 +3,7 @@ import {MailCheck} from '@lucide/astro'
 const {en}=Astro.props
 const t=(f:string,e:string)=>en?e:f
 const factors=[
-[t('Une fuite concernant cette adresse reste-t-elle à traiter ?','Any unresolved breach involving this address?'),t('Sécurisez les comptes touchés, changez les secrets exposés et fermez les sessions inconnues.','Secure affected accounts, change exposed credentials and close unknown sessions.')],
+[t('Une fuite a-t-elle été signalée pour cette adresse ?','Any known breach involving this address?'),t('Sécurisez les comptes touchés, changez les secrets exposés et fermez les sessions inconnues.','Secure affected accounts, change exposed credentials and close unknown sessions.')],
 [t('Réutilisez-vous le mot de passe de cette boîte ?','Do you reuse this mailbox password?'),t('Créez un mot de passe unique dans votre gestionnaire.','Create a unique password in your password manager.')],
 [t('La double authentification est-elle désactivée ?','Is two-factor authentication disabled?'),t('Activez la double authentification et conservez les codes de secours hors ligne.','Enable two-factor authentication and store recovery codes offline.')],
 [t('Cette adresse personnelle est-elle publiée en clair ?','Is this personal address posted publicly?'),t('Retirez-la des profils publics et utilisez un alias de contact.','Remove it from public profiles and use a contact alias.')],
@@ -12,23 +12,14 @@ const factors=[
 ---
 <section id="email" class="panel" data-pagefind-ignore>
 <h2><MailCheck/> {t('Mon exposition par e-mail','My email exposure')}</h2>
-<p>{t('Vérifiez votre capacité à envoyer depuis votre adresse avec un message test signé par votre messagerie. Aucun code automatique ne sera envoyé.','Verify your ability to send from your address using a test message signed by your mail provider. No automatic code will be sent.')}</p>
+<p>{t("Pour votre propre adresse uniquement. En lançant la recherche, vous transmettez l’adresse complète à XposedOrNot pour rechercher les fuites connues. Aucune vérification par courriel.","For your own address only. Searching sends your full address to XposedOrNot to look for known breaches. No email verification.")} <a href="https://xposedornot.com/privacy" target="_blank" rel="noreferrer">{t("Confidentialité","Privacy")} ↗</a></p>
 <div class="line"><label>{t('Mon adresse','My email')} <input type="email" id="address" required maxlength="254" autocomplete="off" placeholder="moi@example.com"/></label>
-<button class="primary" id="begin">{t('Préparer la vérification','Start verification')}</button><button id="forget">{t('Tout effacer ici','Clear email audit')}</button></div>
-<div id="challenge" hidden>
-<ol>
-<li>{t('Depuis cette adresse, écrivez à vous-même avec cet objet exact dans les 15 minutes.','Send yourself a message from this address with this exact subject within 15 minutes.')} <code id="subject"></code> <a id="compose">{t('Ouvrir ma messagerie ↗','Open my email app ↗')}</a></li>
-<li>{t('Téléchargez le message reçu au format .eml. Dans Gmail sur ordinateur, ouvrez le menu ⋮ du message puis « Télécharger le message ».','Download the received message as .eml. In desktop Gmail, use the message menu ⋮ then Download message.')}</li>
-<li><label>{t('Importer seulement ce message test','Import only this test message')} <input id="proof" type="file" accept=".eml,message/rfc822"/></label></li>
-</ol>
-<small>{t('Lecture locale des en-têtes. Google DNS reçoit le domaine et le sélecteur DKIM pour fournir la clé publique. Le site ne transmet ni adresse complète ni message. Signature RSA-SHA256 du même domaine requise sur From, To et Subject. Certains fournisseurs ne signent pas les messages internes.','Headers are read locally. Google DNS receives the domain and DKIM selector to return the public key. The site sends neither your full address nor your message. Requires same-domain RSA-SHA256 signatures covering From, To and Subject. Some providers do not sign internal mail.')}</small>
-</div>
+<button class="primary" id="begin">{t('Rechercher','Search')}</button><button id="forget">{t('Tout effacer ici','Clear email audit')}</button></div>
 <p role="status" id="mailstatus"></p>
-<button id="manual">{t('Continuer en autoévaluation sans vérification','Continue with unverified self-assessment')}</button>
 <div id="report" hidden>
 <div class="scoreline"><div><strong id="score"></strong><small>{t('Indice d’exposition sur 100','Exposure index out of 100')}</small></div><div id="basis"></div></div>
-<p>{t('Plus le score est élevé, plus les facteurs signalés sont nombreux ou importants. Les inconnues donnent une fourchette. Barème indicatif propre à ce site, sans probabilité de piratage. La signature ne modifie pas le score.','Higher scores mean more or heavier reported factors. Unknowns produce a range. This site’s heuristic is not a probability of compromise. Signature status does not affect the score.')}</p>
-<h3>{t('Services que j’utilise','Services I use')}</h3>
+<p>{t('Plus le score est élevé, plus les facteurs signalés sont nombreux ou importants. Les inconnues donnent une fourchette. Barème indicatif propre à ce site, sans probabilité de piratage.','Higher scores mean more or heavier reported factors. Unknowns produce a range. This site’s heuristic is not a probability of compromise.')}</p>
+<h3>{t('Services à comparer','Services to compare')}</h3>
 <label>{t('Domaines séparés par des virgules, sans adresse e-mail','Comma-separated domains, no email addresses')} <input id="domains" placeholder="adobe.com, dropbox.com" maxlength="1500" autocomplete="off"/></label>
 <button id="catalog">{t('Comparer au catalogue public','Compare with public catalog')}</button>
 <small>{t('Télécharge le catalogue de Have I Been Pwned. Comparaison exacte des domaines sur cet appareil. Un incident sur un site ne prouve pas que votre adresse a fuité.','Downloads the Have I Been Pwned catalog. Exact domain matching on this device. A site breach does not prove your address was exposed.')}</small>

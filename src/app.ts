@@ -130,6 +130,9 @@ const work = z.object({
     .object({ "date-parts": z.array(z.array(z.number())) })
     .optional(),
 });
+q.oninput = () => {
+  $("#emailnotice").hidden = !q.value.trim().slice(1).includes("@");
+};
 $("form").onsubmit = async (e) => {
   e.preventDefault();
   reset();
@@ -138,6 +141,8 @@ $("form").onsubmit = async (e) => {
     address.value = q.value.trim();
     q.value = "";
     address.dispatchEvent(new Event("input"));
+    $("#emailnotice").hidden = true;
+    $("#begin").click();
     $("#email").scrollIntoView();
     address.focus({ preventScroll: true });
     return;

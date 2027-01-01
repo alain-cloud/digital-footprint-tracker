@@ -1,11 +1,9 @@
-import { verifyHeaders, dns, estimate, weights } from "./mail";
+import { estimate, weights } from "./mail";
 import { z } from "zod";
 const el = (id: string) => document.getElementById(id) as HTMLInputElement;
 const t = (f: string, e: string) =>
   document.documentElement.lang === "fr" ? f : e;
 const email = el("address"),
-  proof = el("proof"),
-  subject = el("subject"),
   status = el("mailstatus"),
   domains = el("domains"),
   incidents = el("incidents");
@@ -13,24 +11,13 @@ const factors = [
   ...document.querySelectorAll<HTMLSelectElement>("#report select"),
 ];
 let revision = 0,
-  expiry = 0,
   scan = 0;
 function reset() {
   revision++;
   scan++;
-  expiry = 0;
-  el("challenge").hidden = el("report").hidden = true;
-  el("manual").hidden = false;
-  proof.value = domains.value = "";
-  el("compose").removeAttribute("href");
-  for (const id of [
-    "score",
-    "basis",
-    "subject",
-    "priorities",
-    "mailstatus",
-    "incidents",
-  ])
+  el("report").hidden = true;
+  domains.value = "";
+  for (const id of ["score", "basis", "priorities", "mailstatus", "incidents"])
     el(id).replaceChildren();
   factors.forEach((x) => (x.value = "?"));
 }
@@ -50,17 +37,67 @@ el("begin").onclick = () => {
     status.textContent = t("Format non pris en charge.", "Unsupported format.");
     return;
   }
-  expiry = Date.now() + 900000;
-  subject.textContent = "DFT-" + crypto.randomUUID();
-  el("compose").setAttribute(
-    "href",
-    "mailto:" +
-      encodeURIComponent(email.value).replace("%40", "@") +
-      "?subject=" +
-      subject.textContent,
+  const address = email.value.trim();
+  const token = revision;
+  el("report").hidden = false;
+  update();
+  status.textContent = t(
+    "Recherche des fuites connues…",
+    "Searching known breaches…",
   );
-  el("challenge").hidden = false;
+  domains.value = address.split("@")[1];
+  el("catalog").click();
+  void checkAddress(address, token);
 };
+async function checkAddress(address: string, token: number) {
+  try {
+    const response = await fetch(
+      "https://api.xposedornot.com/v1/check-email/" +
+        encodeURIComponent(address),
+      {
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      },
+    );
+    if (response.status === 429) throw Error("quota");
+    if (!response.ok && response.status !== 404) throw Error();
+    const data = await response.json();
+    if (token !== revision) return;
+    const none = data.Error === "Not found";
+    const count = none
+      ? 0
+      : new Set(z.array(z.array(z.string())).parse(data.breaches).flat()).size;
+    if (!none && !count) throw Error();
+    status.textContent =
+      "XposedOrNot · " +
+      (count
+        ? t(
+            "Nombre de fuites signalées pour cette adresse : ",
+            "Reported breaches for this email: ",
+          ) + count
+        : t(
+            "Aucune fuite répertoriée pour cette adresse dans cette source. La couverture est partielle.",
+            "No breach listed for this address in this source. Coverage is partial.",
+          ));
+    factors[0].value = count ? "yes" : "no";
+    update();
+  } catch (err) {
+    if (token !== revision) return;
+    status.textContent =
+      err instanceof Error && err.message === "quota"
+        ? t(
+            "Quota XposedOrNot atteint. Réessayez plus tard.",
+            "XposedOrNot limit reached. Try later.",
+          )
+        : t(
+            "XposedOrNot indisponible. Exposition de l’adresse inconnue.",
+            "XposedOrNot unavailable. Email exposure unknown.",
+          );
+  }
+}
 function update() {
   const values = factors.map((x) => x.value),
     [low, high] = estimate(values);
@@ -97,55 +134,6 @@ function update() {
     );
 }
 for (const f of factors) f.onchange = update;
-function show(verified: boolean) {
-  revision++;
-  expiry = 0;
-  proof.value = "";
-  subject.textContent = "";
-  el("compose").removeAttribute("href");
-  el("challenge").hidden = el("manual").hidden = true;
-  status.textContent = verified
-    ? t(
-        "Envoi vérifié pour cette adresse par signature des en-têtes.",
-        "Sending verified for this address via signed headers.",
-      )
-    : t(
-        "Autoévaluation · adresse non vérifiée",
-        "Self-assessment · unverified address",
-      );
-  el("report").hidden = false;
-  update();
-}
-el("manual").onclick = () => show(false);
-proof.onchange = async () => {
-  const token = ++revision,
-    f = proof.files?.[0];
-  if (!f) return;
-  proof.value = "";
-  status.textContent = t("Contrôle de la signature…", "Checking signature…");
-  try {
-    if (!expiry || Date.now() > expiry || f.size > 5000000) throw Error();
-    const buffer = new Uint8Array(await f.slice(0, 65536).arrayBuffer());
-    if (token !== revision) return;
-    const raw = Array.from(buffer, (c) => String.fromCharCode(c)).join("");
-    if (!/\r?\n\r?\n/.test(raw)) throw Error();
-    await verifyHeaders(raw, email.value, subject.textContent!, dns);
-    if (token === revision && Date.now() <= expiry) show(true);
-    else if (token === revision) throw Error();
-  } catch {
-    if (token === revision)
-      status.textContent =
-        Date.now() > expiry
-          ? t(
-              "Délai expiré. Préparez un nouveau message.",
-              "Expired. Start a new verification.",
-            )
-          : t(
-              "Vérification impossible. Vérifiez le message reçu, son objet et sa signature DKIM. Si le fournisseur ne signe pas ce message ou si le DNS est indisponible, utilisez l’autoévaluation.",
-              "Unable to verify. Check the received message, subject and DKIM signature. If unsigned or DNS is unavailable, use self-assessment.",
-            );
-  }
-};
 domains.oninput = () => {
   scan++;
   incidents.textContent = "";
